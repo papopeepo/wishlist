@@ -551,7 +551,10 @@
         badge.className = "badge";
       }
     }
-sb_publishable_p0B2kAroJRWOqtZpbLR5tw_lKiG-bgs
+syncConfig = {
+  url: "https://hbgwzvkiyksbrsdurfgi.supabase.co",
+  key: "sb_publishable_p0B2kAroJRW0qtZpbLR5tw_lKiG-bgs"
+};
     async function pullFromSupabase() {
       if (!syncConfig || !syncConfig.url || !syncConfig.key) return;
       const endpoint = `${syncConfig.url.replace(/\/$/, "")}/rest/v1/wishlist_items?select=*&order=id.asc`;
