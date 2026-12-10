@@ -14,7 +14,6 @@
       --text-light: #f4f1ea;
       --text-muted: #b8b2a6;
       --mint: #b7e4c7;
-      --mint-deep: #74c69d;
       --card-bg: #b7e4c7;
       --card-ink: #14241a;
       --card-sub: #2d4737;
@@ -65,11 +64,6 @@
 
     header {
       margin-bottom: 32px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
       border-bottom: 1px solid var(--border-soft);
       padding-bottom: 24px;
     }
@@ -90,52 +84,6 @@
       font-size: 0.95rem;
     }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .filters {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-btn {
-      appearance: none;
-      border: 1px solid var(--border-soft);
-      background: transparent;
-      color: var(--text-light);
-      font-family: var(--font-sans);
-      font-size: 0.875rem;
-      font-weight: 500;
-      padding: 8px 16px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-    }
-
-    .filter-btn:hover {
-      border-color: var(--mint);
-      color: var(--mint);
-    }
-
-    .filter-btn.active {
-      background-color: var(--mint);
-      border-color: var(--mint);
-      color: var(--card-ink);
-      font-weight: 600;
-    }
-
-    .status-note {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -150,15 +98,11 @@
       display: flex;
       flex-direction: column;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
-      transition: transform 0.18s ease, opacity 0.18s ease;
+      transition: transform 0.18s ease;
     }
 
     .card:hover {
       transform: translateY(-3px);
-    }
-
-    .card.is-taken {
-      opacity: 0.72;
     }
 
     .photo-box {
@@ -247,77 +191,29 @@
     .btn-link:hover {
       background-color: rgba(20, 36, 26, 0.08);
     }
-
-    .btn-take {
-      appearance: none;
-      margin-left: auto;
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: var(--radius-pill);
-      border: none;
-      background-color: var(--card-ink);
-      color: var(--mint);
-      cursor: pointer;
-      transition: opacity 0.15s ease, background-color 0.15s ease;
-    }
-
-    .btn-take:hover {
-      opacity: 0.9;
-    }
-
-    .card.is-taken .btn-take {
-      background-color: rgba(20, 36, 26, 0.16);
-      color: var(--card-ink);
-    }
-
-    .empty {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 48px 20px;
-      background-color: var(--bg-surface);
-      border-radius: var(--radius-card);
-      color: var(--text-muted);
-    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div>
-        <h1>Cose che vorrei ricevere sotto l'albero</h1>
-        <p class="subtitle">Se hai preso uno di questi regali per me intanto grazie, poi clicca sul tasto per far sapere agli altri che è prenotato così evitiamo i doppioni </p>
+        <h1>Wishlist</h1>
+        <p class="subtitle">Cose che mi piacerebbe ricevere o avere.</p>
       </div>
     </header>
-
-    <div class="toolbar">
-      <div class="filters" role="group" aria-label="Filtra elementi">
-        <button type="button" class="filter-btn active" data-filter="all">Tutti</button>
-        <button type="button" class="filter-btn" data-filter="available">Disponibili</button>
-        <button type="button" class="filter-btn" data-filter="taken">Già presi</button>
-      </div>
-      <div class="status-note" id="sync-status">Sincronizzazione in corso...</div>
-    </div>
 
     <main class="grid" id="wishlist-grid"></main>
   </div>
 
   <script>
-    const SUPABASE_URL = "https://hbgwzvkiyksbrsdurfgi.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_p0B2kAroJRW0qtZpbLR5tw_lKiG-bgs";
-    const TABLE_NAME = "wishlist_items";
-
-    const INITIAL_ITEMS = [
+    const ITEMS = [
       {
         id: "ibili-cocotte",
         title: "IBILI Mini cocotte tonda rossa 13 x 8 cm",
         price: "28,52€",
         url: "https://www.amazon.it/dp/B0722GMJWZ/?coliid=I1DL2R5L1TDAGY&colid=28R4KID4ZJJ51&ref_=list_c_wl_lv_ov_lig_dp_it&th=1",
         note: "Ghisa smaltata, adatta per induzione.",
-        photo: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71pUQZ6ZVjL._AC_SL1500_.jpg",
-        taken: false,
-        reserved_by: ""
+        photo: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71pUQZ6ZVjL._AC_SL1500_.jpg"
       },
       {
         id: "mishima-scuola-carne",
@@ -325,9 +221,7 @@
         price: "10,44€",
         url: "https://www.amazon.it/dp/8807885484/?coliid=IKJIOE1PE4O2&colid=28R4KID4ZJJ51&psc=1&ref_=list_c_wl_lv_ov_lig_dp_it",
         note: "Romanzo.",
-        photo: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71IsMOTZvqL._SL1500_.jpg",
-        taken: false,
-        reserved_by: ""
+        photo: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71IsMOTZvqL._SL1500_.jpg"
       },
       {
         id: "philosophy-of-time-travel",
@@ -335,17 +229,19 @@
         price: "42,99€",
         url: "https://www.amazon.it/Philosophy-Time-Travel-Sequel-Picture/dp/B0GVXSX1HN/",
         note: "Seguito ufficiale in formato libro di Donnie Darko.",
-        photo: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71wkEmJ-v6L._SL1500_.jpg",
-        taken: false,
-        reserved_by: ""
+        photo: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71wkEmJ-v6L._SL1500_.jpg"
+      },
+      {
+        id: "anima-thom-yorke",
+        title: "ANIMA — Thom Yorke",
+        price: "38,66€",
+        url: "https://www.amazon.it/dp/B07SXQR6FJ/?coliid=I3K5XEYEJ4VFPY&colid=28R4KID4ZJJ51&psc=0&ref_=list_c_wl_lv_ov_lig_dp_it",
+        note: "Vinile doppio.",
+        photo: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61TqW61bqJL._AC_SL1500_.jpg"
       }
     ];
 
-    let currentFilter = "all";
-    let items = INITIAL_ITEMS.map((item) => ({ ...item }));
-
     const gridEl = document.getElementById("wishlist-grid");
-    const statusEl = document.getElementById("sync-status");
 
     function escapeHtml(str) {
       return String(str || "")
@@ -362,134 +258,37 @@
       return "";
     }
 
-    async function fetchRemoteStates() {
-      if (!SUPABASE_URL || !SUPABASE_KEY) return;
-      try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?select=id,taken,reserved_by`, {
-          headers: {
-            apikey: SUPABASE_KEY,
-            Accept: "application/json"
-          }
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const rows = await res.json();
-        if (Array.isArray(rows)) {
-          const map = new Map(rows.map((r) => [r.id, r]));
-          items = items.map((item) => {
-            const remote = map.get(item.id);
-            return remote
-              ? {
-                  ...item,
-                  taken: Boolean(remote.taken),
-                  reserved_by: remote.reserved_by || ""
-                }
-              : item;
-          });
-          statusEl.textContent = "Aggiornato";
-        }
-      } catch (err) {
-        statusEl.textContent = "Modalità locale";
-      }
-    }
-
-    async function pushItemState(item) {
-      if (!SUPABASE_URL || !SUPABASE_KEY) return;
-      try {
-        const payload = {
-          id: item.id,
-          title: item.title,
-          taken: Boolean(item.taken),
-          reserved_by: item.reserved_by || ""
-        };
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?on_conflict=id`, {
-          method: "POST",
-          headers: {
-            apikey: SUPABASE_KEY,
-            "Content-Type": "application/json",
-            Prefer: "resolution=merge-duplicates,return=minimal"
-          },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        statusEl.textContent = "Stato salvato";
-      } catch (err) {
-        statusEl.textContent = "Salvato solo su questo dispositivo";
-      }
-    }
-
     function render() {
-      const filtered = items.filter((item) => {
-        if (currentFilter === "available") return !item.taken;
-        if (currentFilter === "taken") return item.taken;
-        return true;
-      });
+      gridEl.innerHTML = ITEMS.map((item) => {
+        const safePhoto = sanitizeUrl(item.photo);
+        const safeUrl = sanitizeUrl(item.url);
+        const mediaHtml = safePhoto
+          ? `<img src="${escapeHtml(safePhoto)}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><div class="photo-fallback" style="display:none;">Immagine non disponibile</div>`
+          : `<div class="photo-fallback">Nessuna foto</div>`;
 
-      if (!filtered.length) {
-        gridEl.innerHTML = `<div class="empty">Nessun elemento in questa vista.</div>`;
-        return;
-      }
+        const linkHtml = safeUrl
+          ? `<a class="btn-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Apri link</a>`
+          : "";
 
-      gridEl.innerHTML = filtered
-        .map((item) => {
-          const safePhoto = sanitizeUrl(item.photo);
-          const safeUrl = sanitizeUrl(item.url);
-          const mediaHtml = safePhoto
-            ? `<img src="${escapeHtml(safePhoto)}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><div class="photo-fallback" style="display:none;">Immagine non disponibile</div>`
-            : `<div class="photo-fallback">Nessuna foto</div>`;
-
-          const linkHtml = safeUrl
-            ? `<a class="btn-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Apri link</a>`
-            : "";
-
-          const takeLabel = item.taken ? "Già preso ✓" : "Segna già preso";
-
-          return `
-            <article class="card ${item.taken ? "is-taken" : ""}" data-id="${escapeHtml(item.id)}">
-              <div class="photo-box">
-                ${mediaHtml}
+        return `
+          <article class="card" data-id="${escapeHtml(item.id)}">
+            <div class="photo-box">
+              ${mediaHtml}
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h2 class="card-title">${escapeHtml(item.title)}</h2>
+                ${item.price ? `<span class="card-price">${escapeHtml(item.price)}</span>` : ""}
               </div>
-              <div class="card-body">
-                <div class="card-top">
-                  <h2 class="card-title">${escapeHtml(item.title)}</h2>
-                  ${item.price ? `<span class="card-price">${escapeHtml(item.price)}</span>` : ""}
-                </div>
-                ${item.note ? `<p class="card-note">${escapeHtml(item.note)}</p>` : ""}
-                <div class="card-actions">
-                  ${linkHtml}
-                  <button type="button" class="btn-take" data-toggle="${escapeHtml(item.id)}">${takeLabel}</button>
-                </div>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
+              ${item.note ? `<p class="card-note">${escapeHtml(item.note)}</p>` : ""}
+              ${linkHtml ? `<div class="card-actions">${linkHtml}</div>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    document.querySelectorAll(".filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentFilter = btn.dataset.filter;
-        render();
-      });
-    });
-
-    gridEl.addEventListener("click", async (e) => {
-      const btn = e.target.closest("[data-toggle]");
-      if (!btn) return;
-      const id = btn.getAttribute("data-toggle");
-      const target = items.find((i) => i.id === id);
-      if (!target) return;
-      target.taken = !target.taken;
-      render();
-      await pushItemState(target);
-    });
-
-    (async function init() {
-      render();
-      await fetchRemoteStates();
-      render();
-    })();
+    render();
   </script>
 </body>
 </html>
